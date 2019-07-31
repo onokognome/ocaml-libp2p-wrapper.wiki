@@ -11,6 +11,6 @@ The approach I'm going to try is to first wrap the Go in C, then wrap the C in O
 I'm going to try to document the process as I go. It may help others that want to use the C wrapper for their own purposes.
 
 ## ... and the learning part
-In any cross-language problem like this, there are going to be 'impedance mismatches' - thinks that to directly translate between one language and another. I'm looking forward to finding them as this will get me a more in-depth understanding of how Go functions closer to the machine. 
+In any cross-language problem like this, there are going to be 'impedance mismatches' - things that to directly translate between one language and another. I'm looking forward to finding them as this will get me a more in-depth understanding of how Go functions closer to the machine. 
 
 This should be interesting....
