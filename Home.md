@@ -9,3 +9,8 @@ The libp2p folks have decided to take a multiple implementation approach where t
 The approach I'm going to try is to first wrap the Go in C, then wrap the C in Ocaml. I'm making this choice because there is a pretty good linking structure between Go and C, and also between Ocaml and C. [Medium](https://medium.com/learning-the-go-programming-language/calling-go-functions-from-other-languages-4c7d8bcc69bf) has a good description of the Go/C interface procedure.
 
 I'm going to try to document the process as I go. It may help others that want to use the C wrapper for their own purposes.
+
+## ... and the learning part
+In any cross-language problem like this, there are going to be 'impedance mismatches' - thinks that to directly translate between one language and another. I'm looking forward to finding them as this will get me a more in-depth understanding of how Go functions closer to the machine. 
+
+This should be interesting....
