@@ -11,7 +11,7 @@ Not sure what I'm going to find yet, but I do need a small project to begin play
 
 But first, let's see if we can get the basics working. There is an [examples repo](https://github.com/libp2p/go-libp2p-examples) on the libp2p site. The Host example is basic and straightforward. Can we call it from 'C'? Yes, we can. Here is the host.go file modified to be called from 'C'. The changes are highlighted. Basically, we've imported the C pseudo module, renamed 'main' to 'old main' and exported it. Then added a blank 'main'.
 
-`package main
+````package main
 
 
 import "C"
@@ -67,14 +67,15 @@ func Old_main() {
 
 func main() {
 
-}`
+}
+````
 The we build the library: go build -o host.so -buildmode=c-shared host.go
 This produced host.so and host.h . We then created the C module - top.c:
-`#include "host.h"
+````#include "host.h"
 
 int main () {
   Old_main ();
 }
-`
+````
 Then we built the executable: gcc -o host top.c ./host.so . When run we got the expected results. Is this significant? Yes. Basically, when we linked the host.so file, we brought the whole Go environment and I'm guessing a significant part of libp2p with us. But let continue.
 
