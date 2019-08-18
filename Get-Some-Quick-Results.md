@@ -1,15 +1,4 @@
-Before I get too far, I need to understand some details that will affect how I approach the wrapping. Specifically:
-* There are two runtime environments. How do they interact?
-** As separate threads?
-** Not well?
-** ??
-* Go garbage collection
-** does it need explicit support (triggers, etc)?
-* ??
-
-Not sure what I'm going to find yet, but I do need a small project to begin playing around in this area.
-
-But first, let's see if we can get the basics working. There is an [examples repo](https://github.com/libp2p/go-libp2p-examples) on the libp2p site. The Host example is basic and straightforward. Can we call it from 'C'? Yes, we can. Here is the host.go file modified to be called from 'C'. The changes are highlighted. Basically, we've imported the C pseudo module, renamed 'main' to 'old main' and exported it. Then added a blank 'main'.
+There is an [examples repo](https://github.com/libp2p/go-libp2p-examples) on the libp2p site. The Host example is basic and straightforward. Can we call it from 'C'? Yes, we can. Here is the host.go file modified to be called from 'C'. The changes are highlighted. Basically, we've imported the C pseudo module, renamed 'main' to 'old main' and exported it. Then added a blank 'main'.
 
 ````package main
 
