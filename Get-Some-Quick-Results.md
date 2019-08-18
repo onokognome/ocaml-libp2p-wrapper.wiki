@@ -3,7 +3,7 @@ There is an [examples repo](https://github.com/libp2p/go-libp2p-examples) on the
 ````package main
 
 
-import "C"
+**import "C"**
 
 import (
 	"context"
@@ -16,8 +16,8 @@ import (
         
 )
 
-//export Old_main
-func Old_main() {
+**//export Old_main**
+**func Old_main() {**
 	// The context governs the lifetime of the libp2p node
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -52,11 +52,11 @@ func Old_main() {
 	}
 
 	fmt.Printf("Hello World, my second hosts ID is %s\n", h2.ID())
-}
+**}**
 
-func main() {
+**func main() {**
 
-}
+**}**
 ````
 The we build the library: go build -o host.so -buildmode=c-shared host.go
 This produced host.so and host.h . We then created the C module - top.c:
