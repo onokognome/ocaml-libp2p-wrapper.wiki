@@ -68,3 +68,14 @@ int main () {
 ````
 Then we built the executable: gcc -o host top.c ./host.so . When run we got the expected results. Is this significant? Yes. Basically, when we linked the host.so file, we brought the whole Go environment and I'm guessing a significant part of libp2p with us. But let continue.
 
+But let's take this a step further, can we call 'Old_main' directly from Ocaml? Yes we can. Using the same GO code from above, we can make the top.ml module:
+````
+external old_main : unit -> unit  = "Old_main"
+
+let () =
+  old_main ()
+````
+Then execute: ocamlc -o host2 top.ml ./host.so  and we get the desired results!
+
+
+
